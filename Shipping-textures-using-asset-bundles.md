@@ -47,7 +47,7 @@ To make it so that your asset bundle is used you will need to define an `Implici
   }
 }
 ```
-Now, when a texture under `MyPlanetPack` in GameData is loaded the loader will also look in `my-planet-pack-textures.unity3d`. You can have multiple implicit bundles for the same directory. If the texture doesn't exist in one then the loader will keep looking in others, or it will look for a file on disk.
+Now, when a texture under `MyPlanetPack` in GameData is loaded the loader will also check `my-planet-pack-textures.unity3d` for that texture. You can have multiple implicit bundles for the same directory. If the texture doesn't exist in one then the loader will keep looking in others, or it will look for a file on disk.
 
 Here's an example to show how this works. Let's say we have a texture at `MyPlanetPack/PluginData/Blorb/blorb-color.dds`. When the loader goes to load this texture it will look at:
 1. Any implicit bundles configured for `MyPlanetPack/PluginData/Blorb`
