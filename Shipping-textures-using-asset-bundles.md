@@ -56,3 +56,8 @@ Here's an example to show how this works. Let's say we have a texture at `MyPlan
 4. The file on disk at `MyPlanetPack/PluginData/Blorb/blorb-color.dds`
 
 The nice thing about this system is that you can change your mod to use asset bundles and any downstream mods that happen to use your textures will continue to just work, without having to worry about the fact that those textures are now being loaded from an asset bundle.
+
+### Guidelines
+* Use the `Asset Name Prefix` setting to make sure that the paths within the asset bundle are the same as they would be in GameData. Textures are cached and loaded by their path only, so if your paths are unique then the wrong texture might be loaded.
+
+  If your textures are in the unity project in `Assets/Textures` but they would normally be in GameData under `MyPlanetPack/PluginData` then you should set `Input Path` to `Assets/Textures`, `Asset Name Prefix` to `MyPlanetPack/PluginData`, and then you can access them using the path `MyPlanetPack/PluginData/<path the Textures folder>`.
