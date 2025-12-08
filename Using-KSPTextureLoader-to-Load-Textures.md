@@ -1,30 +1,61 @@
 This page shows you how to use KSPTextureLoader to load textures. If you're just looking to author textures that KSPTextureLoader can pick up then you can ignore this page.
 
-The quick TLDR is
+## Examples
+Load a single `Texture2D` asynchronously over multiple frames
 ```cs
-using KSPTextureLoader;
+TextureHandle<Texture2D> handle = TextureLoader.LoadTexture<Texture2D>("path/to/texture.dds");
 
-var options = new TextureLoadOptions
-{
-   // defaults to true, set to false if you want the texture to be readable
-   Unreadable = false,
-   // a hint on how quickly you intend to load the texture, so that
-   // KSPTextureLoader can optimize for lowest overhead and/or latency.
-   Hint = TextureLoadHint.BatchAsynchronous
-};
-TextureHandle<Texture2D> handle = TextureLoader.LoadTexture<Texture2D>("path/to/texture.dds", options);
-
-// Now you can wait for the texture to be ready.
-// This is optional, but recommended, GetTexture will block if the texture isn't loaded yet.
+// Wait for the texture to be ready
 yield return handle;
 
-// and then you can get the texture
-Texture2D texture = handle.GetTexture();
+Texture2D texture;
+try
+{
+   texture = handle.GetTexture();
+}
+catch (Exception e)
+{
+   Debug.LogError($"Failed to load texture");
+   Debug.LogException(e);
+   texture = null;
+}
 
-// When you are done with the texture (not just loading) you can dispose of the handle
-handle.Dispose();
+// do things with texture
+// make sure to hold on to the texture handle until you don't need the texture anymore
 ```
 
+Loading a bunch of textures all at once
+```cs
+var handles = new List<TextureHandle<Texture2D>>();
+
+// Start loading all the textures
+foreach (var path in myTexturePaths)
+    handles.Add(TextureLoader.LoadTexture<Texture2D>(path));
+
+// Generally, textures will load in the order that they were requested
+foreach (var handle in handles)
+{
+   yield return handle;
+
+   Texture2D texture;
+   try
+   {
+       texture = handle.GetTexture();
+   }
+   catch (Exception e)
+   {
+       Debug.LogError($"Failed to load texture");
+       Debug.LogException(e);
+       texture = null;
+   }
+
+   // do things with the texture. e.g.
+   material.SetTexture("_MyTex", texture);
+}
+
+// Hold onto the handles until you don't need the texture anymore.
+// Dispose of them once you no longer need the texture.
+```
 
 # API Documentation
 ## `class TextureLoader`
@@ -123,6 +154,8 @@ Options configuring the loaded texture as well as how it should be loaded.
   Controls whether the resulting texture should be readable or not. This option only applies when loading from texture files. Textures
   loaded from asset bundles have their `isReadable` property controlled by the import settings in the editor.
 
+  This defaults to true.
+
 * `bool? Linear`
 
   Override automatic detection for whether a texture is `sRGB`. This option only applies when loading from texture files. Textures loaded
@@ -133,5 +166,7 @@ Options configuring the loaded texture as well as how it should be loaded.
 
   Whether implicit texture conversions (e.g. `Texture2D` to `Cubemap` or creating texture arrays out of a single layer) are performed.
   If false then an error will be thrown instead of converting the texture.
+
+  This defaults to true.
 
 
