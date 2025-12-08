@@ -40,7 +40,7 @@ To make it so that your asset bundle is used you will need to define an `Implici
 ```c
 @KSPTextureLoader
 {
-  ImplicitBundle
+  AssetBundle
   {
     prefix = MyPlanetPack
     bundle = MyPlanetPack/my-planet-pack-textures.unity3d
