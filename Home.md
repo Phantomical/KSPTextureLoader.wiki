@@ -4,4 +4,7 @@ KSPTextureLoader is a library for loading textures as quickly and efficiently. I
 
 Want to use asset bundles in your mod? Check out
 * [Building Asset Bundles](./Building-Asset-Bundles)
-* [Shipping Asset Bundles](./Shipping-Asset-Bundles)
+* [Shipping Textures using Asset Bundles](./Shipping-Textures-Using-Asset-Bundles)
+
+Want to use KSPTextureLoader's API to implement texture loading in your mod? Check out
+* [Using KSPTextureLoader to Load Textures](./Using-KSPTextureLoader-to-Load-Textures)
