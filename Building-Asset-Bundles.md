@@ -1,4 +1,4 @@
-So you want to use asset bundles to ship your planet assets? This page will show you how.
+So you want to use asset bundles for your planet assets? This page will show you how.
 
 ## Getting Started
 Before getting started you will need
