@@ -138,6 +138,11 @@ Kopernicus reads textures from the CPU. This means that any textures that are us
 
 <img width="852" height="233" alt="523516928-0499132d-b3d2-4149-845f-cd0a19b52885" src="https://github.com/user-attachments/assets/0a5a2dc1-7363-4a23-bffc-5a465ad95ed4" />
 
+> [!NOTE]
+> Kopernicus (and therefore KSPTextureLoader) supports a custom non-standard palette texture format for DDS textures. Unity does not
+> support this and KSPTextureBundler will fail to import it. My recommendation is to keep these as loose files, because there isn't
+> really an equally efficient format that is supported in asset bundles.
+
 ### Parallax Continued
 Parallax only uses textures on the GPU. Some textures may be also loaded by Kopernicus, and those should have the "Read/Write Enabled" option set. Everything else should have "Read/Write Enabled" unset.
 
