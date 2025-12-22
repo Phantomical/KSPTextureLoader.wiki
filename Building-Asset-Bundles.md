@@ -13,7 +13,7 @@ We will be using <https://github.com/Phantomical/KSPTextureBundler> in order to 
 * Open the Unity Package Manager in your project (menu: Window > Package Manager)
 * Click the + (Add) button at the top-left corner of the window.
 * Choose "Add package from git URL..."
-* Enter <https://github.com/Phantomical/KSPTextureBundler> as the URL.
+* Enter <https://github.com/Phantomical/KSPTextureBundler.git> as the URL.
 * Click Add. The package manager will download and install the main branch.
 
 Once installed it will add:
