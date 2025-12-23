@@ -6,8 +6,12 @@ Any mod that uses KSPTextureLoader to load its textures will automatically suppo
 
 Want to learn how to build asset bundles? Check out [Building Asset Bundles](./Building-Asset-Bundles).
 
-> [!WARNING]
-> I haven't landed support for KSPTextureLoader anywhere yet. At the moment using asset bundles will require a custom fork of Parallax Continued and Kopernicus.
+> [!NOTE]
+> KSPTextureLoader is used by these mods:
+> * Kopernicus
+> * Support for parallax continued is in the works.
+>
+> Any mod not listed here will likely not support using asset bundles for textures.
 
 [asset-bundles]: https://docs.unity3d.com/2019.4/Documentation/Manual/AssetBundlesIntro.html
 
