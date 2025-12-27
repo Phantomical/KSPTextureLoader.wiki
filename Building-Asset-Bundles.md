@@ -127,6 +127,8 @@ When you build a bundle the assets will be placed at `<asset name prefix>/<path 
 ## Building the Bundle
 Now that you have everything configured you can build the asset bundles by going to (menu: KSP Texture Bundler > Build Asset Bundles). This will generate a bundle under the output path you configured in the settings (by default this should be the `AssetBundles` directory in the project folder).
 
+You may also notice some `.manifest` files. These are used internally by unity's build system to track dependencies. You can ignore these, and you don't need to ship them.
+
 At this point you can take a recommendations below, then hop on over to [Shipping Textures Using Asset Bundles](./Shipping-Textures-Using-Asset-Bundles) to see how to actually get them loaded in KSP.
 
 ## Import Settings for Mods
