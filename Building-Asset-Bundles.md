@@ -147,7 +147,7 @@ If you have non-DDS textures make sure to set the "sRGB" option correctly. Here'
 
 This is likely a good starting point for your own config.
 
-Cubemaps should be marked as readable for now. OpenGL on MacOS does not support advanced texture copies, so those textures 
+2D textures intended to be converted to cubemaps should be marked as readable. Assembling the cubemap needs to read them, and will fail to load the texture at runtime if you do not mark them readable.
 
 > [!NOTE]
 > Unity ignores the `sRGB` setting for DXT1/DXT5/BC7 textures. They will always be interpreted as being linear textures.
