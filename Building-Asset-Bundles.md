@@ -160,10 +160,5 @@ This is likely a good starting point for your own config.
   This is harmless. Unity doesn't know how to import these textures but the KSPTextureBundler package takes care of manually importing 
   them.
 
-* DDS textures whose width/height are not multiples of 4 cause internal renderer errors within unity. These should not be placed in asset
-  bundles. Use the `Excludes` array on each option in the settings file to exclude them. This lets you specify a filename glob to exclude.
-
-  The exception to this is 1x1 textures, which will automatically be resized to 4x4 textures.
-
 * Unity 2019.4 cannot create asset bundles whose uncompressed size is larger than 4GB. If you are running into errors related to this
   then you need to split up your asset bundles into multiple smaller ones.
