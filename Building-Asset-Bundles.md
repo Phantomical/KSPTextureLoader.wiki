@@ -36,7 +36,7 @@ Assets/Parallax_StockPlanetTextures
 ## Configuration
 Next up, open up the project settings (menu: Edit > Project Settings) and open the "Asset Bundle Settings" window. You should see something like this:
 
-<img width="876" height="302" alt="image" src="https://github.com/user-attachments/assets/49a73c94-1f85-4edc-8c90-469f6a915ea6" />
+<img width="760" height="172" alt="image" src="https://github.com/user-attachments/assets/d252593c-6a0e-4569-8014-343c7b2465f8" />
 
 You should leave most of the settings here at their defaults. You can change the "Output Path" field to point to where you want your asset bundles to be generated, by default it will stick them in an `AssetBundles` folder in your project directory.
 
@@ -69,8 +69,6 @@ MonoBehaviour:
   InputPath: Assets
   TemporaryAssetDirectory: Assets/KSP-Texture-Bundler/Temp
   EnableLZ4Compression: 1
-  FlipTextures: 1
-  CrunchCompression: 0
   Entries: []
 ```
 
@@ -139,11 +137,6 @@ documents what you need for each mod.
 Kopernicus reads textures from the CPU. This means that any textures that are used by Kopernicus **must** have the "Read/Write Enabled" property set to true. In the editor it should look like this
 
 <img width="852" height="233" alt="523516928-0499132d-b3d2-4149-845f-cd0a19b52885" src="https://github.com/user-attachments/assets/0a5a2dc1-7363-4a23-bffc-5a465ad95ed4" />
-
-> [!NOTE]
-> Kopernicus (and therefore KSPTextureLoader) supports a custom non-standard palette texture format for DDS textures. Unity does not
-> support this and KSPTextureBundler will fail to import it. My recommendation is to keep these as loose files, because there isn't
-> really an equally efficient format that is supported in asset bundles.
 
 ### Parallax Continued
 Parallax only uses textures on the GPU. Some textures may be also loaded by Kopernicus, and those should have the "Read/Write Enabled" option set. Everything else should have "Read/Write Enabled" unset.
