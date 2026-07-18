@@ -5,7 +5,7 @@ Before getting started you will need
 * The appropriate `ksp-texture-util` executable from [the release page](https://github.com/KSPTextureLoader/releases/latest)
 * Your textures. Ideally you will want these to be in the release format (i.e. DDS files). See the kopernicus [dds format guide](https://kopernicuswiki.org/Guides/DDSFormatGuide/) for instructions on how to convert textures to compressed dds files.
 
-## Building a basic bundle
+## Building an Asset Bundle
 To start, you should put all your textures in a directory as if they were installed in `GameData`. The paths you use here will control how you refer to these textures in your configs. Let's assume we have our very own planet pack with these textures:
 ```
 Textures/
