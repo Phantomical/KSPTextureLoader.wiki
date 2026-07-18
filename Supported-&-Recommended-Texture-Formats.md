@@ -2,7 +2,7 @@ KSPTextureLoader supports a number of different file formats. This page serves t
 
 This page does not cover how to convert your source textures into dds textures. For that, see the [dds format guide](https://kopernicuswiki.org/Guides/DDSFormatGuide/) by ballisticfox.
 
-## Recommended Texture Formats
+# Recommended Texture Formats
 ### Kopernicus
 As a general rule of thumb all textures that are meant to be used by PQS should stay loose on disk. If you do this then Kopernicus can memory-map them, and that means they take up almost no memory for users. Other textures can be left as files on disk or put in asset bundles as you desire.
 
@@ -28,7 +28,7 @@ If the shader supports it then use BC5, otherwise use DXT5nm. All KSP builtin sh
 ### Shader Heightmaps
 Use BC4. It saves the most memory and the heightmaps used for parallax do not need much precision. If you don't want to ship another texture you can reuse your planet's heightmap texture here, just make sure that it has mipmaps when you do so.
 
-## Supported Texture Formats
+# Supported Texture Formats
 ### DDS
 KSPTextureLoader can load a DDS texture that has any of the following formats:
 * R8
