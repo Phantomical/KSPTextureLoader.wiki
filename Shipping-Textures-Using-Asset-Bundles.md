@@ -9,7 +9,7 @@ Want to learn how to build asset bundles? Check out [Building Asset Bundles](./B
 > [!NOTE]
 > KSPTextureLoader is used by these mods:
 > * Kopernicus
-> * Support for parallax continued is in the works.
+> * Parallax Continued
 >
 > Any mod not listed here will likely not support using asset bundles for textures.
 
